@@ -1,4 +1,3 @@
-*/bin
-*/obj
-*/*/bin
-*/*/obj
+/bin
+/obj
+/input
