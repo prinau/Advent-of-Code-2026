@@ -1,4 +1,5 @@
-﻿public class Program
+﻿namespace Christmas;
+public class Program
 {
 
     public static int December1(int[] input, bool wantBiggest = true)
@@ -197,8 +198,15 @@ return numOfSquares / 4;
         //Console.WriteLine("December 4: " + December4(input3));
         // remove the new line characters from the input for one large string
         string input4 = string.Join("", input3);
-        Console.WriteLine("December 4 (one large string): " + GetMinimumInstructions(input4));
+        //Console.WriteLine("December 4 (one large string): " + GetMinimumInstructions(input4));
+
+        //string[] input5 = ReadInput("input/december5.txt");
+        string[] input5 = December5.ReadInputDec5("input/december5.txt");
+        string[] firstInstructions = December5.GetPotentialFirstInstructions(input5);
+        string[] permutations = December5.CreateAllCombinations(firstInstructions, input5, 3);
+        December5.Solve(permutations);
     }
+
 
     // helper method to read input from a file
     public static string[] ReadInput(string fileName)
